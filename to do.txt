@@ -15,7 +15,6 @@ news feed
  - broadband noise (later)
  - cut off all sound 2 seconds (except for spaceship noise?)
      - before and after: cut into half bandwidth, reduced quantisation + occational dropouts
-blbala
 
 --------------------------------------------------------------------------------------------------------------------------------------------
 
