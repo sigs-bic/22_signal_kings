@@ -7,6 +7,7 @@ from scipy.io import wavfile
 import matplotlib.pyplot as plt
 
 fig, (ax1, ax2, ax3) = plt.subplots(3)
+fig.suptitle('Different orders of the FIR filter')
 
 # importing the sound
 samplerate, data = wavfile.read('Astroid_destroyer.wav') # Due to the recording, the samplerate is 48000 samples / s.
@@ -25,6 +26,7 @@ filtered_envelope = sig.convolve(envelope, h, mode = 'same')
 time = np.arange(len(filtered_envelope)) / samplerate
 
 ax1.plot(time,filtered_envelope)
+ax1.set(xlabel = 'Time [s]', ylabel = 'Amplitude', title = 'Order = 250')
 
 
 # consequenses for choosing a different order:
@@ -37,6 +39,7 @@ lower_filtered_envelope = sig.convolve(envelope, lower_h, mode = 'same')
 lower_time = np.arange(len(lower_filtered_envelope)) / samplerate
 
 ax2.plot(lower_time,lower_filtered_envelope)
+ax2.set(xlabel = 'Time [s]', ylabel = 'Amplitude', title = 'Order = 10')
 
 # higher order:
 order_high = 2500
@@ -47,5 +50,7 @@ higher_filtered_envelope = sig.convolve(envelope, higher_h, mode = 'same')
 higher_time = np.arange(len(higher_filtered_envelope)) / samplerate
 
 ax3.plot(higher_time,higher_filtered_envelope)
+ax3.set(xlabel = 'Time [s]', ylabel = 'Amplitude', title = 'Order = 2500')
 
+plt.tight_layout()
 plt.show()
