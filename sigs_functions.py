@@ -73,7 +73,7 @@ def signal_generator(
 
 
 
-def signal__to_plot(signal, sampling_rate, duration, frequency, amplitude, phase, x_lim, signal_type):
+def signal__to_plot(signal, sampling_rate, duration, x_lim, signal_type):
     t = np.linspace(0, duration, int(sampling_rate * duration), endpoint=False)
     plt.figure()
     plt.xlim(0, x_lim)
