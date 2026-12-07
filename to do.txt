@@ -1,6 +1,6 @@
 Code files (?) overview
 
-Image of spaceship name
+Image of spaceship name (FIE)
  - record .wav file of spaceship name
  - code to mirror the Image
 
