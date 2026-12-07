@@ -7,6 +7,25 @@ from scipy.io.wavfile import write, read
 import wave
 from dataclasses import dataclass
 
+import numpy as np
+from IPython.display import Audio
+import scipy.signal
+import scipy as sp
+import matplotlib.pyplot as plt
+from functions import signal_generator, ADSR_envelope_func, filter_element, allpass_filter, reverb, save_signal, signal_info_data, moon_signal_loss, make_narrowband_noise, bandpass, noise_generator, lowpass, crackle_generator, amplitudeAdjuster, insertSound, make_spectrogram
+#from openai import OpenAI
+from pathlib import Path
+import os 
+#from dotenv import load_dotenv
+import base64
+#from google import genai
+#from dotenv import load_dotenv
+from scipy.io import wavfile
+from scipy.signal import square, ShortTimeFFT
+from scipy.signal.windows import gaussian
+import sounddevice as sd
+from scipy import signal
+
 @dataclass
 class SignalInfoOutput:
     data: list
@@ -388,7 +407,7 @@ def moon_signal_loss(sound, starttime, fs): #sound = input lyd, starttime = star
     return output_sound
 
 # narrowband noise
-def make_narrowband_noise(length): #length = antal sekunder lyden skal varer
+def make_narrowband_noise(length, noise, sr): #length = antal sekunder lyden skal varer
     narrowband_noise = bandpass(noise, order=4, lowcut=6000, highcut=8000, sr=sr, plot=False)
     length = length*sr
 
@@ -415,7 +434,6 @@ def amplitudeAdjuster(sound, amplitude):
     return sound
 
 # Sammensætning af lyde
-
 def insertSound(samplingrate, startingPoint, newSound, sound):
     startingPoint = int(round(startingPoint * samplingrate))
 
