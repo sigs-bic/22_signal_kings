@@ -16,7 +16,6 @@ class SignalInfoOutput:
 
 
 
-
 def signal_generator(
         signal_type: str | None, #programming mate thought me to define my variable types, making it easier when implemnting the functions in other document 
         sampling_rate: int | float,
