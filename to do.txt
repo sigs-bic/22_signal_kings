@@ -1,8 +1,8 @@
 Code files (?) overview
 
-Image of spaceship name (FIE)
- - record .wav file of spaceship name
- - code to mirror the Image
+Image of spaceship name (DONE)
+ - record .wav file of spaceship name (DONE)
+ - code to mirror the Image (DONE)
 
 Generate "weird" synthesizer noise
  - spectrogram
