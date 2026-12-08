@@ -209,7 +209,7 @@ def filter_element(filter_type, order, sampling_rate, frequency, signal, band_wi
     print(cut_off(cut_off_n))
     cut_off_2 = cut_off(cut_off_n) + band_width # nomralized to nyquist
 
-# butterworth filter design
+    # butterworth filter design
     lb, la = sp.signal.butter(order, cut_off(cut_off_n), btype = 'lowpass', fs = sampling_rate) #when i give sp.butter fs =, it will automatically normalize my cut_off to nyquist frequency
     hb, ha = sp.signal.butter(order, cut_off(cut_off_n), btype = 'highpass', fs = sampling_rate)
     bp_b, bp_a = sp.signal.butter(order, [cut_off(cut_off_n), cut_off_2], btype = 'bandpass', fs = sampling_rate)
@@ -309,7 +309,7 @@ def make_spectrogram(sound, fs, mfft=10000, freq_range=[0,5000], plot=True):
         mfft=mfft, #FFT længde: større FFT = bedre opløsning, men langsommere udregning
         scale_to="psd") #scaler SFT column kan vise "magnitude" eller "psd" (power density scale) eller None for default
 
-    Sx = SFT.spectrogram(sigs_sound) #beregn spectrogram
+    Sx = SFT.spectrogram(sound) #beregn spectrogram
     Sx_db = 10 * np.log10(np.fmax(Sx, 1e-4)) #konverter til dB, 1e-4 tilføjes for at undgå log(0)
 
     plt.imshow(

@@ -123,7 +123,7 @@ def compareBandpassOrders(fq_low, fq_high, sr):
     plt.xscale("log")
     plt.grid()
     plt.ylim(-50, 10)
-    plt.xlim(1000,100000)
+    plt.xlim(4000,10000)
     plt.legend()
 
     plt.show()   
