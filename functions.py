@@ -309,7 +309,7 @@ def make_spectrogram(sound, fs, mfft=10000, freq_range=[0,5000], plot=True):
         mfft=mfft, #FFT længde: større FFT = bedre opløsning, men langsommere udregning
         scale_to="psd") #scaler SFT column kan vise "magnitude" eller "psd" (power density scale) eller None for default
 
-    Sx = SFT.spectrogram(sigs_sound) #beregn spectrogram
+    Sx = SFT.spectrogram(sound) #beregn spectrogram
     Sx_db = 10 * np.log10(np.fmax(Sx, 1e-4)) #konverter til dB, 1e-4 tilføjes for at undgå log(0)
 
     plt.imshow(
